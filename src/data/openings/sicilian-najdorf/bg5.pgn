@@ -1,0 +1,13 @@
+[Variation "6.Bg5 Main Line"]
+
+{The sharpest line. Black plays …e6, …Be7, …Qc7 and …Nbd7, then …b5.}
+1. e4 c5 {Sicilian.}
+2. Nf3 d6 {Prepare …Nf6.}
+3. d4 cxd4 {Trade.}
+4. Nxd4 Nf6 {Hit e4.}
+5. Nc3 a6 {Najdorf.}
+6. Bg5 e6 {Solid: support d5 and unpin with …Be7. [%wrong e5 "6…e5?! 7.Bxf6 Qxf6 8.Nd5 gives White a dream outpost."]}
+7. f4 Be7 {Unpin the knight.}
+8. Qf3 Qc7 {Pressure the c-file and e5.}
+9. O-O-O Nbd7 {Support …b5 and cover e5.}
+10. g4 b5 {Counterattack on the queenside.}

@@ -1,0 +1,3 @@
+{ "name": "English Opening", "side": "white", "eco": "A10–A39", "keyPly": 4,
+  "summary": "1.c4 controls d5 from the flank. White usually fianchettoes the king's bishop and plays like a Sicilian with an extra tempo.",
+  "variations": ["reversed-sicilian", "symmetrical", "anglo-grunfeld", "e6", "c6"] }

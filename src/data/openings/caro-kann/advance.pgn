@@ -1,0 +1,16 @@
+[Variation "Advance Variation"]
+
+{White grabs space with 3.e5. Black develops the bishop to f5 first, then attacks the pawn chain with …e6 and …c5.}
+1. e4 c6 {Prepare …d5 with pawn support. [%wrong e5 "That's 1…e5 — a different opening. Here we play 1…c6."] [%wrong e6 "1…e6 is the French and locks in your light-squared bishop."]}
+2. d4 d5 {Challenge the center immediately. [%wrong Nf6 "2…Nf6? 3.e5 kicks the knight with tempo."]}
+3. e5 {The Advance Variation: White takes space and cramps Black's kingside.} Bf5 {Develop the light-squared bishop BEFORE …e6 so it isn't locked in. That's the main advantage the Caro-Kann has over the French here. [%wrong e6 "3…e6 locks your bishop inside the pawn chain — a bad French. Get the bishop out to f5 first."] [%wrong c5 "3…c5 is a playable gambit, but it's not our line: get the bishop to f5 before striking with …c5."]}
+4. Nf3 {The calm Short System: quick development and castling.} (4. h4 {is one sharp move Black must know.} h5 {Stop h4–h5 trapping ideas and keep the bishop safe on f5.} 5. c4 e6 6. Nc3 Ne7 {and Black is solid.}) (4. Nc3 e6 5. g4 Bg6 6. Nge2 c5 {Black hits the center right away.}) e6 {Now that the bishop is outside, open the f8-bishop and support d5. [%wrong Nd7 "Not bad, but …e6 first keeps more options and prepares …c5 at once."] [%wrong Bg4 "Pinning isn't effective here — after 5.Be2 or 5.h3 the bishop must decide and you have lost time."]}
+5. Be2 c5 {The thematic break: strike the base of White's d4-pawn. [%wrong Nd7 "Playable, but slower — …c5 at once challenges White's center before White completes development."]}
+6. Be3 Qb6 {Pile up on d4 and b2. Black's queen eyes White's weakened queenside. [%wrong cxd4 "Releasing the tension early helps White: after 7.Nxd4 the knight is a monster in the center."]}
+7. Nc3 Nc6 {Add a third attacker against d4. [%wrong Qxb2 "7…Qxb2?? 8.Nb5! threatens Rb1 and Nc7+ — the queen is in big trouble."]}
+8. Na4 Qa5+ {Step out of the attack with check, forcing White to block.}
+9. c3 c4 {Gain space on the queenside and fix the c3-pawn. The position becomes closed, which suits Black's pieces.}
+10. b4 {Hitting the queen.} Qc7 {Retreat to a safe square that also eyes e5.}
+11. Nh4 {White wants to swap off Black's good bishop.} Be4 {Keep the bishop active and out of the knight's reach for now.}
+12. f3 Bg6 {Offer the trade on g6 on your terms.}
+13. Nxg6 hxg6 {Recapture toward the center and gain the half-open h-file. Black has a sound, flexible game.}

@@ -1,0 +1,3 @@
+{ "name": "French Defense (Winawer)", "side": "black", "eco": "C00–C19", "keyPly": 6,
+  "summary": "1…e6 and 2…d5 challenges e4. The Winawer 3…Bb4 pins the knight and leads to sharp, unbalanced play with …c5 counterattacks.",
+  "variations": ["winawer-qg4", "winawer-nf3", "advance", "tarrasch", "exchange"] }

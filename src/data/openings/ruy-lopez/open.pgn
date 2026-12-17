@@ -1,0 +1,4 @@
+[Variation "Open Ruy Lopez"]
+
+{Black grabs e4 and gets active piece play. White targets Black's queenside and the e6-bishop.}
+1. e4 {Center.} e5 2. Nf3 {Attack e5.} Nc6 3. Bb5 {Ruy Lopez.} a6 4. Ba4 {Keep the pressure.} Nf6 5. O-O {Castle.} Nxe4 6. d4 {Open lines against the uncastled king — better than recapturing at once. [%wrong Re1 "Playable, but 6.d4 is the critical line: open the center while Black's king is in the middle."]} b5 7. Bb3 {Retreat to the strong diagonal.} d5 8. dxe5 {Win back the pawn and gain space.} Be6 9. Nbd2 {Challenge the strong e4-knight.} Nc5 10. c3 {Keep the bishop and control d4.} d4 11. Bxe6 {Trade off Black's good bishop.} Nxe6 12. cxd4 {Win the d-pawn back.} Ncxd4 13. a4 {Attack Black's queenside pawn chain at once.}

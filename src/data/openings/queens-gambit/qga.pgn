@@ -1,0 +1,4 @@
+[Variation "Queen's Gambit Accepted"]
+
+{Black takes the pawn and plans to give it back for free development. White regains it with an active bishop.}
+1. d4 {Center.} d5 2. c4 {Queen's Gambit.} dxc4 3. Nf3 {Prevent …e5 and develop.} Nf6 4. e3 {Open the bishop to regain c4. [%wrong b3 "Trying to hold the pawn weakens your queenside; simply regain it with e3 and Bxc4."]} e6 5. Bxc4 {Regain the pawn.} c5 6. O-O {Castle.} a6 7. dxc5 {Release the tension to reach an endgame with a lead in development.} Qxd1 8. Rxd1 {Recapture with the rook on the open file.} Bxc5 9. b3 {Prepare Bb2.} b5 10. Be2 {Retreat safely.} Bb7 11. Bb2 {Both bishops on long diagonals; White is slightly better.}

@@ -1,0 +1,4 @@
+[Variation "Berlin Defense"]
+
+{The 'Berlin Wall'. Queens come off early; White keeps a healthy kingside majority while Black's king stays in the center.}
+1. e4 {Claim the center.} e5 2. Nf3 {Attack e5.} Nc6 3. Bb5 {The Spanish bishop.} Nf6 4. O-O {Castle and offer the e4-pawn — it can be regained at once. [%wrong d3 "4.d3 is the Anti-Berlin, a different plan. Here we enter the main line with 4.O-O."]} Nxe4 5. d4 {Open the center while Black's king is still on e8.} Nd6 6. Bxc6 {Remove the defender so dxe5 gains time on the knight.} dxc6 7. dxe5 {Kick the knight away from d6.} Nf5 8. Qxd8+ {Trade queens: Black loses the right to castle.} Kxd8 9. Nc3 {Develop and prepare to use the kingside pawn majority.} Ke8 10. h3 {Stop …Bg4 and prepare g4 to kick the f5-knight.} h5 11. Bf4 {Develop, protect e5 and keep the bind on the dark squares.}

@@ -1,0 +1,13 @@
+[Variation "Rubinstein (4.e3)"]
+
+{White plays solidly. Black strikes with …d5 and …c5.}
+1. d4 Nf6 {Develop and control e4. [%wrong d5 "1…d5 leads to the QGD/Slav. The Nimzo starts 1…Nf6."]}
+2. c4 e6 {Prepare …Bb4.}
+3. Nc3 Bb4 {The Nimzo: pin the knight. [%wrong d5 "3…d5 is the QGD. The Nimzo plays 3…Bb4."]}
+4. e3 O-O {Castle.}
+5. Bd3 d5 {Claim the center.}
+6. Nf3 c5 {Strike d4.}
+7. O-O Nc6 {Develop.}
+8. a3 Bxc3 {Double the pawns.}
+9. bxc3 dxc4 {Take c4.}
+10. Bxc4 Qc7 {Prepare …e5.}

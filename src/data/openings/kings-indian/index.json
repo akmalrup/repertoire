@@ -1,0 +1,3 @@
+{ "name": "King's Indian Defense", "side": "black", "eco": "E60–E99", "keyPly": 8,
+  "summary": "Black lets White build a big center, then attacks it with …e5 and storms the kingside with …f5. Dynamic and double-edged.",
+  "variations": ["classical", "samisch", "four-pawns", "fianchetto", "averbakh"] }

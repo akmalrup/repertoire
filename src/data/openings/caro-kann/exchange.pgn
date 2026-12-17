@@ -1,0 +1,15 @@
+[Variation "Exchange Variation"]
+
+{A symmetrical pawn structure where White hopes for a slight edge. Black develops actively, trades the light-squared bishops' tension away and prepares the queenside minority play.}
+1. e4 c6 {Prepare …d5.}
+2. d4 d5 {Challenge the center.}
+3. exd5 cxd5 {Recapture with the pawn.}
+4. Bd3 {The Exchange Variation.} Nc6 {Pressure d4 right away. [%wrong Nf6 "Fine in general, but …Nc6 first hits d4 and keeps …Bg4 ideas flexible."]}
+5. c3 Nf6 {Natural development.}
+6. Bf4 Bg4 {Develop the bishop actively before …e6 — the whole Caro-Kann concept. [%wrong e6 "6…e6 locks in your light-squared bishop. Get it out with …Bg4 first."]}
+7. Qb3 {Attacking b7.} Qd7 {Defends b7 and connects the queen to the kingside. [%wrong Qc8 "Passive — on d7 the queen protects b7 and supports …Bf5 or …Bh5 ideas."] [%wrong Na5 "7…Na5?! 8.Qa4+ wins time on your pieces."]}
+8. Nd2 e6 {Now the bishop is outside, so …e6 is perfect.}
+9. Ngf3 Bd6 {Challenge White's good bishop.}
+10. Bxd6 Qxd6 {The queen recaptures and eyes the kingside.}
+11. O-O O-O {Both kings safe.}
+12. Rae1 Rab8 {Prepare …b5–b4: the minority attack against White's queenside. Black is fully equal.}

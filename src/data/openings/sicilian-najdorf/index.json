@@ -1,0 +1,3 @@
+{ "name": "Sicilian Najdorf", "side": "black", "eco": "B90–B99", "keyPly": 10,
+  "summary": "The most ambitious answer to 1.e4. 5…a6 controls b5 and prepares …e5 or …e6, keeping the position flexible and unbalanced.",
+  "variations": ["english-attack", "bg5", "be2", "bc4", "anti-sicilian"] }

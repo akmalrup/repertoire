@@ -1,0 +1,4 @@
+[Variation "Marshall Attack"]
+
+{Black sacrifices a pawn for a dangerous kingside initiative. White must know the precise defensive moves.}
+1. e4 {Center.} e5 2. Nf3 {Attack e5.} Nc6 3. Bb5 {Ruy Lopez.} a6 4. Ba4 {Keep the pressure.} Nf6 5. O-O {Castle.} Be7 6. Re1 {Defend e4.} b5 7. Bb3 {Retreat to the a2–g8 diagonal.} O-O 8. c3 {Prepare d4 — this invites the Marshall.} (8. h3 {is the Anti-Marshall, avoiding the gambit.}) d5 9. exd5 {Accept the challenge.} Nxd5 10. Nxe5 {Take the pawn — the whole point of accepting.} Nxe5 11. Rxe5 {Win the pawn and keep the rook active.} c6 12. d4 {Strengthen the center and open the c1-bishop.} Bd6 13. Re1 {Retreat the rook to safety.} Qh4 14. g3 {Block the attack on h2 — forced.} Qh3 15. Be3 {Develop and defend: the key defensive setup. [%wrong Qf3 "Premature — 15.Be3 develops with tempo and covers the dark squares first."]}

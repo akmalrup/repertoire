@@ -1,0 +1,8 @@
+{
+  "name": "Caro-Kann Defense",
+  "side": "black",
+  "eco": "B10–B19",
+  "summary": "A rock-solid reply to 1.e4: …c6 prepares …d5 without locking in the light-squared bishop. Black aims for a sound pawn structure, active minor pieces and a healthy endgame.",
+  "keyPly": 4,
+  "variations": ["classical", "advance", "bronstein-larsen", "panov-botvinnik", "exchange", "fantasy"]
+}

@@ -1,0 +1,3 @@
+{ "name": "Scotch Game", "side": "white", "eco": "C44–C45", "keyPly": 5,
+  "summary": "White opens the center at once with 3.d4, gaining space and free development. A favorite of world champions for its clarity.",
+  "variations": ["classical", "mieses", "steinitz", "nxd4", "bb4"] }

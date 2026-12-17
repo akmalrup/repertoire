@@ -1,0 +1,3 @@
+{ "name": "Catalan", "side": "white", "eco": "E01–E09", "keyPly": 7,
+  "summary": "Queen's Gambit plus a kingside fianchetto: the g2-bishop exerts long-lasting pressure on the long diagonal and Black's queenside.",
+  "variations": ["open-a6", "open-c5", "closed", "bb4-4", "bb4-3"] }

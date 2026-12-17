@@ -1,0 +1,3 @@
+{ "name": "Italian Game", "side": "white", "eco": "C50–C54", "keyPly": 5,
+  "summary": "The bishop aims at f7 while White builds slowly with c3 and d3 — the Giuoco Pianissimo — and maneuvers the queen's knight to g3 for a kingside buildup.",
+  "variations": ["pianissimo", "pianissimo-d5", "two-knights", "hungarian", "d6-defense"] }

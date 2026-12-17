@@ -1,0 +1,3 @@
+{ "name": "Slav Defense", "side": "black", "eco": "D10–D19", "keyPly": 4,
+  "summary": "2…c6 supports d5 without blocking the c8-bishop. Black develops the bishop to f5 or g4 and builds a very solid position.",
+  "variations": ["main-line", "exchange", "quiet-e3", "nc3-e3", "ne5"] }

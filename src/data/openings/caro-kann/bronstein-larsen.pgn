@@ -1,0 +1,16 @@
+[Variation "Bronstein-Larsen Variation"]
+
+{An ambitious choice: Black accepts doubled f-pawns in exchange for the open g-file, the bishop pair and dynamic play — often castling queenside.}
+1. e4 c6 {Prepare …d5. [%wrong e5 "That's 1…e5 — a different opening."]}
+2. d4 d5 {Challenge the center. [%wrong Nf6 "2…Nf6? 3.e5 gains time on the knight."]}
+3. Nc3 dxe4 {Release the tension to develop actively. [%wrong Nf6 "3…Nf6 4.e5 leaves you cramped."]}
+4. Nxe4 Nf6 {The Bronstein-Larsen: challenge the e4-knight with the knight instead of the bishop. [%wrong Bf5 "4…Bf5 is the Classical — a different chapter. Here we're learning 4…Nf6."]}
+5. Nxf6+ gxf6 {The key decision: recapture away from the center. Black gets the half-open g-file and keeps …e5 or …f5 ideas. [%wrong exf6 "5…exf6 is the Tartakower — solid but different. The Bronstein-Larsen recaptures with the g-pawn."]}
+6. c3 Bf5 {The bishop develops to its best diagonal before …e6.}
+7. Nf3 e6 {A compact pawn structure: e6 and f6 control d5, e5 and g5.}
+8. g3 Nd7 {Development; the knight can come to b6 or support …e5 later.}
+9. Bg2 Qc7 {Prepare long castling and keep an eye on e5.}
+10. O-O O-O-O {Kings on opposite sides: Black's attack on the g-file and with …h5–h4 can arrive fast. [%wrong Bd6 "Fine, but castling long first gets your king safe and connects the rooks for the g-file attack."]}
+11. Re1 Rg8 {The rook takes the half-open g-file, aiming straight at White's king.}
+12. Bf4 Bd6 {Challenge the active bishop.}
+13. Bxd6 Qxd6 {Black has a comfortable middlegame with clear attacking plans.}

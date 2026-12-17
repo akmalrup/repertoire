@@ -1,0 +1,13 @@
+[Variation "3.Nc3 Qa5 Main Line"]
+
+{The queen settles on a5, the bishop goes to f5, and …c6 builds a solid structure.}
+1. e4 d5 {The Scandinavian: challenge e4 at once. [%wrong e5 "1…e5 is a different opening. Here we play 1…d5."]}
+2. exd5 Qxd5 {Recapture with the queen.}
+3. Nc3 Qa5 {The main line: active, out of the way, pins c3. [%wrong Qd8 "Playable, but our line puts the queen on a5 where it pins the knight."] [%wrong Qe5+ "Checking just loses time after 4.Be2."]}
+4. d4 Nf6 {Develop.}
+5. Nf3 c6 {Give the queen a retreat and secure d5.}
+6. Bc4 Bf5 {Develop the bishop outside the chain.}
+7. Bd2 e6 {Solid structure.}
+8. Qe2 Bb4 {Pin and pressure.}
+9. O-O-O Nbd7 {Develop.}
+10. a3 Bxc3 {Trade before the bishop is trapped.}

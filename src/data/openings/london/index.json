@@ -1,0 +1,3 @@
+{ "name": "London System", "side": "white", "eco": "D02 / A46", "keyPly": 3,
+  "summary": "A universal setup: d4, Bf4, e3, c3, Nd2, Ngf3, Bd3. Easy to learn, very solid, with a kingside attacking plan via Ne5.",
+  "variations": ["vs-d5-c5", "vs-qb6", "vs-kid", "vs-bf5", "vs-dutch"] }

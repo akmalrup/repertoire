@@ -1,0 +1,14 @@
+[Variation "Panov-Botvinnik Attack"]
+
+{White plays c4 to get an isolated queen's pawn (IQP) position. Black aims to blockade on d5 and pressure the isolated pawn.}
+1. e4 c6 {Prepare …d5.}
+2. d4 d5 {Challenge the center.}
+3. exd5 cxd5 {Recapture with the pawn to keep a central presence.}
+4. c4 {The Panov: White attacks d5 and will accept an isolated d-pawn.} Nf6 {Defend d5 and develop. [%wrong dxc4 "4…dxc4 5.Bxc4 lets White develop the bishop with tempo and enjoy a big lead in development."] [%wrong e6 "4…e6 is playable but blocks in the c8-bishop earlier than needed; …Nf6 first keeps options."]}
+5. Nc3 e6 {Solid: support d5 and open the f8-bishop.}
+6. Nf3 Be7 {Calm development toward castling.}
+7. cxd5 Nxd5 {Recapture with the knight — it's the ideal blockader in front of White's isolated d-pawn. [%wrong exd5 "7…exd5 gives a symmetrical structure where White has easy development; the knight recapture blockades d5 and targets the IQP."]}
+8. Bd3 Nc6 {Add pressure to d4.}
+9. O-O O-O {King safety first.}
+10. Re1 Bf6 {The bishop joins the pressure on d4. Black's plan is …Nce7, …b6, …Bb7 and pressure on the isolated pawn.}
+11. Be4 Nce7 {Reinforce d5 so White's bishop can't simply trade the blockader.}

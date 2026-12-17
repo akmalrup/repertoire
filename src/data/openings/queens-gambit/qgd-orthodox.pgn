@@ -1,0 +1,4 @@
+[Variation "QGD Orthodox"]
+
+{The classic: White develops naturally, pins the f6-knight and gains space while Black seeks to free with …c5 or …e5.}
+1. d4 {Claim the center with the queen's pawn. [%wrong e4 "1.e4 is a different repertoire; this course starts with 1.d4."]} d5 2. c4 {The Queen's Gambit: challenge d5 with a wing pawn. [%wrong Bf4 "2.Bf4 is the London System — covered in its own opening."]} e6 3. Nc3 {Pressure d5.} Nf6 4. Bg5 {Pin the knight that defends d5.} Be7 5. e3 {Solid: open the f1-bishop.} O-O 6. Nf3 {Develop.} Nbd7 7. Rc1 {Rook to the c-file, where it will be useful after cxd5.} c6 8. Bd3 {Develop the last minor piece.} dxc4 9. Bxc4 {Recapture, gaining time.} Nd5 10. Bxe7 {Trade the dark-squared bishops.} Qxe7 11. O-O {Castle with a comfortable space advantage.}

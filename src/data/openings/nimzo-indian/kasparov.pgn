@@ -1,0 +1,13 @@
+[Variation "Kasparov (4.Nf3)"]
+
+{White plays g3. Black opens the center with …c5 and …d5.}
+1. d4 Nf6 {Develop.}
+2. c4 e6 {Prepare …Bb4.}
+3. Nc3 Bb4 {Nimzo.}
+4. Nf3 c5 {Strike d4.}
+5. g3 cxd4 {Trade.}
+6. Nxd4 O-O {Castle.}
+7. Bg2 d5 {Claim the center.}
+8. cxd5 Nxd5 {Recapture.}
+9. Bd2 Nxc3 {Trade.}
+10. bxc3 Be7 {Retreat; solid.}

@@ -1,0 +1,13 @@
+[Variation "6.Bc4 (Fischer-Sozin)"]
+
+{White aims at e6. Black blunts the bishop with …e6 and gains time with …b5.}
+1. e4 c5 {Sicilian.}
+2. Nf3 d6 {Prepare …Nf6.}
+3. d4 cxd4 {Trade.}
+4. Nxd4 Nf6 {Hit e4.}
+5. Nc3 a6 {Najdorf.}
+6. Bc4 e6 {Blunt the bishop. [%wrong e5 "6…e5 is playable, but …e6 blunts the c4-bishop and keeps d5 covered."]}
+7. Bb3 b5 {Gain queenside space with tempo-ready ideas like …b4.}
+8. O-O Be7 {Develop.}
+9. Qf3 Qc7 {Defend a8 indirectly and pressure c-file.}
+10. Qg3 O-O {Castle; the king is safe enough.}

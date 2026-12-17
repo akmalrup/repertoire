@@ -1,0 +1,3 @@
+{ "name": "King's Indian Attack", "side": "white", "eco": "A07–A08", "keyPly": 6,
+  "summary": "A system: Nf3, g3, Bg2, O-O, d3, Nbd2, e4. White aims for e5 and a kingside attack, whatever Black does.",
+  "variations": ["vs-french", "vs-bg4", "vs-sicilian", "vs-kid", "vs-slav"] }

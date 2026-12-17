@@ -1,0 +1,3 @@
+{ "name": "Vienna Game", "side": "white", "eco": "C25–C29", "keyPly": 3,
+  "summary": "2.Nc3 keeps f4 in reserve. The Vienna Gambit gives White a kingside space advantage and attacking chances against …e5 players.",
+  "variations": ["gambit-d5", "gambit-exf4", "nc6", "bc5", "gambit-d6"] }

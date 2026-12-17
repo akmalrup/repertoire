@@ -1,0 +1,3 @@
+{ "name": "Queen's Gambit", "side": "white", "eco": "D06–D69", "keyPly": 3,
+  "summary": "1.d4 d5 2.c4: White offers a wing pawn to gain central control. Solid, principled and the backbone of classical chess.",
+  "variations": ["qgd-orthodox", "qga", "slav", "semi-slav", "albin"] }

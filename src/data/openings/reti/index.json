@@ -1,0 +1,3 @@
+{ "name": "Réti Opening", "side": "white", "eco": "A04–A09", "keyPly": 3,
+  "summary": "1.Nf3 and 2.c4: White attacks the center from the flanks, often with a double fianchetto. Hypermodern and flexible.",
+  "variations": ["vs-e6", "vs-c6", "vs-d4", "vs-dxc4", "vs-bg4"] }

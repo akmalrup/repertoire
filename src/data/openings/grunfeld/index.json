@@ -1,0 +1,3 @@
+{ "name": "Grünfeld Defense", "side": "black", "eco": "D70–D99", "keyPly": 6,
+  "summary": "Black lets White build a big center with e4, then attacks it with …Bg7, …c5 and …Nc6. Concrete and dynamic.",
+  "variations": ["exchange-rb1", "exchange-bc4", "russian", "bf4", "fianchetto"] }

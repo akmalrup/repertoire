@@ -1,0 +1,3 @@
+{ "name": "Ruy Lopez", "side": "white", "eco": "C60–C99", "keyPly": 5,
+  "summary": "The Spanish: White pressures the e5-pawn indirectly by attacking its defender, builds a big center with c3 and d4, and slowly squeezes.",
+  "variations": ["closed", "berlin", "marshall", "open", "schliemann"] }

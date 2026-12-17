@@ -1,0 +1,13 @@
+[Variation "Main Line (5…Bf5)"]
+
+{Black takes c4, develops the bishop and returns the pawn for free development.}
+1. d4 d5 {Center.}
+2. c4 c6 {The Slav: support d5 and keep the c8-bishop free. [%wrong e6 "2…e6 is the QGD, which shuts in the c8-bishop. The Slav plays 2…c6."]}
+3. Nf3 Nf6 {Develop.}
+4. Nc3 dxc4 {Take the pawn.}
+5. a4 Bf5 {Develop the bishop outside the chain.}
+6. e3 e6 {Solid.}
+7. Bxc4 Bb4 {Pin.}
+8. O-O O-O {Castle.}
+9. Qe2 Nbd7 {Develop.}
+10. e4 Bg6 {Retreat.}

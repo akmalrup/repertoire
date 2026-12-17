@@ -1,0 +1,13 @@
+[Variation "Winawer 7.Qg4"]
+
+{White attacks g7 immediately. Black castles and counterattacks in the center.}
+1. e4 e6 {The French. [%wrong c6 "1…c6 is the Caro-Kann. Here we play 1…e6."] [%wrong e5 "1…e5 is a different opening."]}
+2. d4 d5 {Challenge e4.}
+3. Nc3 Bb4 {The Winawer: pin the knight. [%wrong Nf6 "3…Nf6 is the Classical French. Our line is 3…Bb4."] [%wrong dxe4 "3…dxe4 is the Rubinstein — a different plan."]}
+4. e5 c5 {Hit the base of the chain.}
+5. a3 Bxc3+ {Give up the bishop to double White's pawns.}
+6. bxc3 Ne7 {Knight to e7, defending g7 later from g6 or f5.}
+7. Qg4 O-O {Castle — the king is safe enough.}
+8. Bd3 Nbc6 {Develop and pressure d4.}
+9. Qh5 Ng6 {Block the attack.}
+10. Nf3 Qc7 {Pressure e5.}

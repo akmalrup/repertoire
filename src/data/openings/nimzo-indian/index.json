@@ -1,0 +1,3 @@
+{ "name": "Nimzo-Indian Defense", "side": "black", "eco": "E20–E59", "keyPly": 6,
+  "summary": "3…Bb4 pins the c3-knight and fights for e4. Black is happy to give the bishop for a knight to damage White's pawns.",
+  "variations": ["rubinstein", "classical", "samisch", "kasparov", "leningrad"] }

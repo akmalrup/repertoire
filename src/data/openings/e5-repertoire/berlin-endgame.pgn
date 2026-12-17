@@ -1,0 +1,13 @@
+[Variation "Berlin Endgame"]
+
+{Black trades queens and holds a famous fortress with the bishop pair.}
+1. e4 e5 {Classical. [%wrong c5 "1…c5 is the Sicilian. This repertoire uses 1…e5."]}
+2. Nf3 Nc6 {Defend e5.}
+3. Bb5 Nf6 {The Berlin: counterattack e4. [%wrong a6 "3…a6 is the Morphy Defense. This repertoire uses the Berlin, 3…Nf6."]}
+4. O-O Nxe4 {Take the pawn.}
+5. d4 Nd6 {Hit the bishop.}
+6. Bxc6 dxc6 {Recapture toward the center.}
+7. dxe5 Nf5 {Knight to f5.}
+8. Qxd8+ Kxd8 {The king is safe in the endgame.}
+9. Nc3 Ke8 {Return the king.}
+10. h3 h5 {Stop g4.}
