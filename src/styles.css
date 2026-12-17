@@ -89,7 +89,6 @@ cg-board piece.dragging { cursor: grabbing; }
 .plate-name { font-weight: 700; font-size: 15px; }
 .plate-sub { font-size: 12.5px; color: var(--muted); }
 .plate-right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-.daily { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); font-weight: 600; margin-right: 4px; }
 .day-streak { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 4px; }
 .ring { position: relative; display: inline-flex; flex: none; }
 .ring-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--green-2); }
@@ -203,8 +202,6 @@ cg-board piece.dragging { cursor: grabbing; }
 .streak { display: inline-flex; align-items: center; gap: 3px; font-weight: 800; font-size: 14px; color: var(--dim); min-width: 40px; transition: color .2s; }
 .streak.on { color: #ff9a3c; animation: bump .35s cubic-bezier(.2,1.8,.4,1); }
 @keyframes bump { 0% { transform: scale(1.5); } 100% { transform: scale(1); } }
-.xp-total { font-size: 13px; font-weight: 800; color: var(--muted); min-width: 56px; text-align: right; }
-.xp-float { position: absolute; right: 70px; top: -6px; color: var(--green-2); font-weight: 900; font-size: 15px; pointer-events: none; animation: floatUp 1.1s ease-out forwards; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
 @keyframes floatUp { 0% { opacity: 0; transform: translateY(6px) scale(.8); } 15% { opacity: 1; transform: translateY(0) scale(1.15); } 100% { opacity: 0; transform: translateY(-34px) scale(1); } }
 .opening-mastery { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 .mbar { flex: 1; height: 6px; background: rgba(255,255,255,.08); border-radius: 4px; overflow: hidden; }
@@ -217,7 +214,6 @@ cg-board piece.dragging { cursor: grabbing; }
 .sum-acc { font-size: 20px; color: var(--text); }
 .sum-title { font-size: 20px; font-weight: 800; }
 .sum-extra { color: var(--muted); font-size: 13px; margin-top: 2px; }
-.sum-xp { margin-top: 6px; font-size: 22px; font-weight: 900; color: var(--green-2); }
 .sum-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
 .sum-stats div { background: rgba(255,255,255,.05); border-radius: 8px; padding: 8px 10px; text-align: center; }
 .sum-stats b { display: block; font-size: 17px; }
@@ -343,3 +339,4 @@ cg-board piece.dragging { cursor: grabbing; }
 .so-text b { font-size: 13.5px; }
 .so-text small { font-size: 11px; color: var(--muted); }
 .line-done, .res, .empty-icon, .mk-x { display: inline-flex; align-items: center; gap: 6px; }
+.settings-btn { display: inline-flex; align-items: center; gap: 6px; }

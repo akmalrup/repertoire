@@ -7,7 +7,6 @@ interface Props {
   firstTry: number;
   total: number;
   bestStreak: number;
-  xp: number;
   seconds: number;
   extra?: string;
   actions: { label: string; onClick: () => void; primary?: boolean }[];
@@ -24,7 +23,6 @@ export function Summary(p: Props) {
           <div>
             <div className="sum-title">{p.title}</div>
             {p.extra && <div className="sum-extra">{p.extra}</div>}
-            <div className="sum-xp">+<CountUp to={p.xp} ms={1200} /> XP</div>
           </div>
         </div>
         <div className="sum-stats">

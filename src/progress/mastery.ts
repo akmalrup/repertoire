@@ -62,16 +62,12 @@ export function dayStreak(s: Persisted, now = Date.now()): number {
 }
 
 // ---- mutations ----
-export function recordCorrect(xp: number) {
+export function recordCorrect() {
   store.set((s) => {
     const d = today();
-    return { ...s, xp: s.xp + xp, days: { ...s.days, [d]: { correct: (s.days[d]?.correct ?? 0) + 1 } } };
+    return { ...s, days: { ...s.days, [d]: { correct: (s.days[d]?.correct ?? 0) + 1 } } };
   });
 }
-export function addXp(xp: number) {
-  store.set((s) => ({ ...s, xp: s.xp + xp }));
-}
-
 /** Grade the user's cards for a run. results: ply -> first try? */
 export function gradeCards(o: Opening, v: Variation, results: Record<number, boolean>) {
   const now = Date.now();

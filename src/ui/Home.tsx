@@ -3,8 +3,8 @@ import { OPENINGS, openingById } from '../data/openings';
 import type { Opening, Side } from '../data/types';
 import { Board } from '../board/Board';
 import { useStore } from '../progress/store';
-import { variationScore, openingScore, dueCount, BADGE, today, dayStreak, buildQueue } from '../progress/mastery';
-import { Icon, LevelDot, Ring } from './bits';
+import { variationScore, openingScore, dueCount, BADGE, dayStreak, buildQueue } from '../progress/mastery';
+import { Icon, LevelDot } from './bits';
 import { Flame, BadgeArt, PieceIcon } from './art';
 
 interface Props {
@@ -25,7 +25,6 @@ export function Home({ onOpen, onReview, onSettings }: Props) {
   const [q, setQ] = useState('');
   const list = OPENINGS.filter((o) => o.side === tab && (o.name + ' ' + o.variations.map((v) => v.name).join(' ')).toLowerCase().includes(q.toLowerCase()));
   const totalDue = useMemo(() => buildQueue(OPENINGS).length, [s.cards]);
-  const todayCount = s.days[today()]?.correct ?? 0;
   const last = s.last ? openingById(s.last.openingId) : undefined;
   const lastVar = last?.variations.find((v) => v.id === s.last?.variationId);
 
@@ -34,14 +33,9 @@ export function Home({ onOpen, onReview, onSettings }: Props) {
       <header className="home-head">
         <div className="brand"><span className="brand-mark" />Repertoire</div>
         <div className="home-stats">
-          <span className="stat"><b>{s.xp.toLocaleString()}</b> XP</span>
           <span className="stat"><Flame size={20} lit={dayStreak(s) > 0} /> <b>{dayStreak(s)}</b> day streak</span>
-          <span className="stat daily">
-            <Ring value={todayCount / s.settings.dailyGoal} size={30} stroke={3.5} color="#F2B84B" />
-            <span><b>{Math.min(todayCount, s.settings.dailyGoal)}</b>/{s.settings.dailyGoal} today</span>
-          </span>
           <button className={`btn ${totalDue ? 'primary' : 'ghost'}`} onClick={onReview}>Review{totalDue ? ` · ${totalDue} due` : ''}</button>
-          <button className="icon-btn" onClick={onSettings} title="Settings"><Icon name="gear" /></button>
+          <button className="btn ghost settings-btn" onClick={onSettings}><Icon name="gear" size={18} /> Settings</button>
         </div>
       </header>
 

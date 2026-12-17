@@ -61,12 +61,6 @@ export function Settings({ onClose }: { onClose: () => void }) {
             {AUTOPLAY_SPEEDS.map((v, i) => <button key={v} className={st.autoplayMs === v ? 'on' : ''} onClick={() => set({ autoplayMs: v })}>{SPEED_LABELS[i]}</button>)}
           </div>
         </div>
-        <div className="field">
-          <label>Daily goal (correct moves)</label>
-          <div className="seg-choice">
-            {[10, 20, 40, 80].map((n) => <button key={n} className={st.dailyGoal === n ? 'on' : ''} onClick={() => set({ dailyGoal: n })}>{n}</button>)}
-          </div>
-        </div>
 
         <h3 className="settings-group">Sound</h3>
         <div className="field">
@@ -106,7 +100,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           <p className="hint">Custom uses SVGs you place in <code>public/pieces/custom/</code> named wK.svg, wQ.svg, and so on through bP.svg.</p>
         </div>
         <div className="field danger">
-          <button className="btn ghost sm" onClick={() => { if (confirm('Reset all progress, XP and review cards? This cannot be undone.')) store.reset(); }}>Reset progress</button>
+          <button className="btn ghost sm" onClick={() => { if (confirm('Reset all progress and review cards? This cannot be undone.')) store.reset(); }}>Reset progress</button>
         </div>
       </div>
     </div>

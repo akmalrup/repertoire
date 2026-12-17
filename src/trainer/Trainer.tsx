@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { OPENINGS, openingById } from '../data/openings';
 import type { Opening, Variation } from '../data/types';
-import { trainerReducer, initialTrainer, accuracy, showsAnswer, sectionOf, type Mode, type MoveResult, XP_LINE } from './machine';
+import { trainerReducer, initialTrainer, accuracy, showsAnswer, sectionOf, type Mode, type MoveResult } from './machine';
 import { Board, sanFor } from '../board/Board';
 import { sounds } from '../audio/sounds';
 import { AnnotationPane, type Preview } from '../annotations/AnnotationPane';
@@ -11,8 +11,8 @@ import { Summary } from '../ui/Summary';
 import { Icon, Ring, LevelDot } from '../ui/bits';
 import { useStore, store } from '../progress/store';
 import {
-  variationScore, openingScore, recordCorrect, addXp, gradeCards, finishVariation, ensureCards, checkMilestone,
-  buildQueue, dueCount, BADGE, LEVEL_LABEL, today, dayStreak, type ReviewCardRef,
+  variationScore, openingScore, recordCorrect, gradeCards, finishVariation, ensureCards, checkMilestone,
+  buildQueue, dueCount, BADGE, LEVEL_LABEL, dayStreak, type ReviewCardRef,
 } from '../progress/mastery';
 import { burstFrom, celebrationLevel } from '../celebrate/confetti';
 import { Flame, Star, BadgeArt, PieceIcon } from '../ui/art';
@@ -37,7 +37,7 @@ interface Hold { fen: string; lastMove?: [string, string]; title: string; sub: s
 const HOLD_MS = 1100;
 const RESTART_MS = 750;
 
-let floatId = 0;
+let toastId = 0;
 
 export function Trainer(props: TrainerProps) {
   const settings = useStore((s) => s.settings);
@@ -51,7 +51,7 @@ export function Trainer(props: TrainerProps) {
   const scope = props.openingId; // review scope; undefined = all openings
   const [queue, setQueue] = useState<ReviewCardRef[]>(() => (props.mode === 'review' ? buildQueue(scopeOpenings(scope)) : []));
   const [qi, setQi] = useState(0);
-  const [reviewStats, setReviewStats] = useState({ ok: 0, total: 0, xp: 0, best: 0, started: Date.now() });
+  const [reviewStats, setReviewStats] = useState({ ok: 0, total: 0, best: 0, started: Date.now() });
   const [runKey, setRunKey] = useState(0);
   const [s, dispatch] = useReducer(trainerReducer, initialTrainer);
   const [orientationFlip, setFlip] = useState(false);
@@ -61,7 +61,6 @@ export function Trainer(props: TrainerProps) {
   const [drawer, setDrawer] = useState(false);
   const [summary, setSummary] = useState<null | { extra?: string }>(null);
   const [shimmer, setShimmer] = useState(false);
-  const [floats, setFloats] = useState<{ id: number; xp: number }[]>([]);
   const [flash, setFlash] = useState<Record<string, string>>({});
   const [popDot, setPopDot] = useState<number | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -174,8 +173,7 @@ export function Trainer(props: TrainerProps) {
       const ok = Object.values(results).every(Boolean);
       const mastered = variationScore(store.get(), opening, variation).level === 'mastered';
       const ms = checkMilestone(opening);
-      setReviewStats((r) => ({ ...r, ok: r.ok + (ok ? 1 : 0), total: r.total + 1, xp: r.xp + s.xp, best: Math.max(r.best, s.bestStreak) }));
-      addXp(XP_LINE);
+      setReviewStats((r) => ({ ...r, ok: r.ok + (ok ? 1 : 0), total: r.total + 1, best: Math.max(r.best, s.bestStreak) }));
       if (ok) sounds.correct();
       announce(ms.milestone, mastered && ok ? variation.name : undefined);
       setTimeout(() => {
@@ -186,9 +184,7 @@ export function Trainer(props: TrainerProps) {
     }
     if (mode === 'learn') ensureCards(opening, variation);
     else gradeCards(opening, variation, results);
-    addXp(XP_LINE);
     const res = finishVariation(opening, variation, mode, acc);
-    if (res.becameMastered) addXp(200);
     sounds.lineComplete();
     setShimmer(true);
     setTimeout(() => setShimmer(false), 1300);
@@ -201,11 +197,11 @@ export function Trainer(props: TrainerProps) {
 
   function announce(milestone?: number, masteredName?: string) {
     const push = (t: Omit<Toast, 'id'>) => {
-      const id = ++floatId;
+      const id = ++toastId;
       setToasts((x) => [...x, { ...t, id }]);
       setTimeout(() => setToasts((x) => x.filter((y) => y.id !== id)), 4200);
     };
-    if (masteredName) push({ icon: 'star', title: `${masteredName} mastered!`, sub: '+200 XP' });
+    if (masteredName) push({ icon: 'star', title: `${masteredName} mastered!`, sub: 'All positions recalled on spaced reviews' });
     if (milestone) {
       const b = BADGE[milestone];
       push({ icon: milestone, title: `${b.name} badge: ${opening.name}`, sub: `${milestone}% of the opening mastered` });
@@ -216,10 +212,7 @@ export function Trainer(props: TrainerProps) {
   function rewardMove(m: { san: string; to: string }, r: MoveResult) {
     playMoveSound(m.san);
     sounds.correct();
-    recordCorrect(r.xp);
-    const id = ++floatId;
-    setFloats((f) => [...f, { id, xp: r.xp }]);
-    setTimeout(() => setFloats((f) => f.filter((x) => x.id !== id)), 1100);
+    recordCorrect();
     setFlash({ [m.to]: r.firstTry ? 'good-sq' : 'ok-sq' });
     setTimeout(() => setFlash({}), 450);
   }
@@ -272,7 +265,7 @@ export function Trainer(props: TrainerProps) {
     setDrawer(false);
   };
   const switchMode = (m: Mode) => {
-    if (m === 'review') { setQueue(buildQueue(scopeOpenings(scope ?? opening.id))); setQi(0); setReviewStats({ ok: 0, total: 0, xp: 0, best: 0, started: Date.now() }); }
+    if (m === 'review') { setQueue(buildQueue(scopeOpenings(scope ?? opening.id))); setQi(0); setReviewStats({ ok: 0, total: 0, best: 0, started: Date.now() }); }
     setMode(m);
     setRunKey((k) => k + 1);
   };
@@ -295,7 +288,6 @@ export function Trainer(props: TrainerProps) {
   const levels = opening.variations.map((v) => variationScore(persisted, opening, v).level);
   const openingPct = openingScore(persisted, opening);
   const due = dueCount(persisted, opening);
-  const todayCount = persisted.days[today()]?.correct ?? 0;
   const streakDays = dayStreak(persisted);
 
   const nextVariation = () => goVariation(vIdx + 1);
@@ -321,10 +313,6 @@ export function Trainer(props: TrainerProps) {
             <div className="plate-sub">{opening.side === 'white' ? 'Black' : 'White'} · {variation.name}</div>
           </div>
           <div className="plate-right">
-            <span className="daily" title={`Daily goal: ${todayCount}/${settings.dailyGoal} correct moves`}>
-              <Ring value={todayCount / settings.dailyGoal} size={26} stroke={3} color="#F2B84B" />
-              <span>{Math.min(todayCount, settings.dailyGoal)}/{settings.dailyGoal}</span>
-            </span>
             <span className="day-streak" title="Day streak"><Flame size={18} lit={streakDays > 0} /> {streakDays}</span>
             <button className="icon-btn" onClick={props.onSettings} title="Settings"><Icon name="gear" /></button>
           </div>
@@ -415,7 +403,6 @@ export function Trainer(props: TrainerProps) {
               firstTry={mode === 'review' ? reviewStats.ok : firstTry}
               total={mode === 'review' ? reviewStats.total : userMoves.length}
               bestStreak={mode === 'review' ? reviewStats.best : s.bestStreak}
-              xp={mode === 'review' ? reviewStats.xp + reviewStats.total * XP_LINE : s.xp}
               seconds={mode === 'review' ? Math.round((Date.now() - reviewStats.started) / 1000) : seconds}
               actions={mode === 'review'
                 ? [{ label: 'Back to openings', onClick: props.onHome }, { label: 'Practice a line', onClick: () => switchMode('practice'), primary: true }]
@@ -427,7 +414,7 @@ export function Trainer(props: TrainerProps) {
             />
           )}
         </div>
-        <ProgressFooter ref={barRef} opening={opening} levels={levels} currentIdx={vIdx} s={s} shimmer={shimmer} floats={floats}
+        <ProgressFooter ref={barRef} opening={opening} levels={levels} currentIdx={vIdx} s={s} shimmer={shimmer}
           popDot={popDot} openingPct={openingPct} action={action} onPickVariation={goVariation}
           reviewInfo={mode === 'review' ? 'Spaced review' : undefined} />
 

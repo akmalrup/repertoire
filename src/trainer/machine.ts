@@ -16,7 +16,7 @@ export interface WrongMove {
 export type TrainerEvent =
   | { kind: 'none'; seq: number }
   | { kind: 'opponent'; seq: number }
-  | { kind: 'correct'; seq: number; xp: number; firstTry: boolean }
+  | { kind: 'correct'; seq: number; firstTry: boolean }
   | { kind: 'wrong'; seq: number }
   | { kind: 'restart'; seq: number; from: number }
   | { kind: 'recall'; seq: number; move?: MoveResult }
@@ -24,7 +24,7 @@ export type TrainerEvent =
   | { kind: 'complete'; seq: number; move?: MoveResult };
 
 /** The user move that triggered a phase change, so the UI can still reward it. */
-export interface MoveResult { xp: number; firstTry: boolean }
+export interface MoveResult { firstTry: boolean }
 
 export interface TrainerState {
   mode: Mode;
@@ -55,7 +55,6 @@ export interface TrainerState {
   results: Record<number, boolean>; // user ply -> correct on first unassisted attempt
   streak: number;
   bestStreak: number;
-  xp: number;
   wrong?: WrongMove;
   startedAt: number;
   finishedAt?: number;
@@ -84,14 +83,10 @@ export type Action =
   | { type: 'reveal' }
   | { type: 'restart'; now: number };
 
-export const XP_FIRST_TRY = 10;
-export const XP_RETRY = 4;
-export const XP_LINE = 50;
-
 export const initialTrainer: TrainerState = {
   mode: 'learn', side: 'white', moves: [], startPly: 0, endPly: 0, ply: 0, status: 'idle', policy: 'restart',
   maxStrikes: 3, sectionSize: 0, sections: [0], section: 0, pass: 'intro', attempt: 0, restartAt: null, strikes: 0,
-  revealed: false, hint: 0, results: {}, streak: 0, bestStreak: 0, xp: 0, startedAt: 0, event: { kind: 'none', seq: 0 },
+  revealed: false, hint: 0, results: {}, streak: 0, bestStreak: 0, startedAt: 0, event: { kind: 'none', seq: 0 },
 };
 
 /** Roughly thirds, 3–5 moves each, so a section fits comfortably in working memory. */
@@ -149,7 +144,7 @@ function advanceTo(s: TrainerState, ply: number, now: number, move?: MoveResult)
     const next = { ...resetMoveState(s), ply: s.startPly, pass: 'intro' as const, section: s.section + 1, attempt: 0 };
     return { ...next, status: toMove(next, next.ply), event: { kind: 'sectionCleared', seq: s.event.seq + 1, section: s.section, move } };
   }
-  return { ...s, ply, xp: s.xp + XP_LINE, status: 'complete', finishedAt: now, event: { kind: 'complete', seq: s.event.seq + 1, move } };
+  return { ...s, ply, status: 'complete', finishedAt: now, event: { kind: 'complete', seq: s.event.seq + 1, move } };
 }
 
 export function trainerReducer(s: TrainerState, a: Action): TrainerState {
@@ -188,15 +183,14 @@ export function trainerReducer(s: TrainerState, a: Action): TrainerState {
       if (a.san === book.san) {
         const assisted = s.hint > 0 || s.revealed;
         const firstTry = s.strikes === 0 && (intro || !assisted);
-        const gained = firstTry ? XP_FIRST_TRY : XP_RETRY;
         const streak = firstTry ? s.streak + 1 : 1;
         const results = intro || book.ply in s.results ? s.results : { ...s.results, [book.ply]: firstTry };
         const next: TrainerState = {
-          ...s, streak, bestStreak: Math.max(s.bestStreak, streak), xp: s.xp + gained, results,
-          event: { kind: 'correct', seq: s.event.seq + 1, xp: gained, firstTry },
+          ...s, streak, bestStreak: Math.max(s.bestStreak, streak), results,
+          event: { kind: 'correct', seq: s.event.seq + 1, firstTry },
         };
         if (s.restartAt !== null) return { ...next, ply: s.ply + 1, status: 'restarting' };
-        return advanceTo(resetMoveState(next), s.ply + 1, a.now, { xp: gained, firstTry });
+        return advanceTo(resetMoveState(next), s.ply + 1, a.now, { firstTry });
       }
 
       const strikes = s.strikes + 1;

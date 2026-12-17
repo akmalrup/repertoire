@@ -24,7 +24,6 @@ export interface Settings {
   strikes: number;
   autoplayMs: number;
   pieceSet: 'cburnett' | 'custom';
-  dailyGoal: number;
   mistakePolicy: MistakePolicy;
   sectionSize: number;
   sounds: SoundPrefs;
@@ -33,7 +32,6 @@ export interface Settings {
 export const AUTOPLAY_SPEEDS = [150, 350, 700] as const;
 
 export interface Persisted {
-  xp: number;
   days: Record<string, { correct: number }>;
   cards: Record<string, Card>; // key: opening/variation/ply
   variations: Record<string, VariationProgress>; // key: opening/variation
@@ -49,7 +47,6 @@ export const DEFAULT_SETTINGS: Settings = {
   strikes: 3,
   autoplayMs: 350,
   pieceSet: 'cburnett',
-  dailyGoal: 20,
   mistakePolicy: 'restart',
   sectionSize: 0,
   sounds: { move: 'wood', correct: 'cling', wrong: 'bonk' },
@@ -58,7 +55,7 @@ export const DEFAULT_SETTINGS: Settings = {
 const KEY = 'repertoire:v1';
 
 function initial(): Persisted {
-  return { xp: 0, days: {}, cards: {}, variations: {}, badges: {}, settings: { ...DEFAULT_SETTINGS } };
+  return { days: {}, cards: {}, variations: {}, badges: {}, settings: { ...DEFAULT_SETTINGS } };
 }
 
 function read(): Persisted {
@@ -69,7 +66,8 @@ function read(): Persisted {
     const settings = { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) };
     settings.sounds = { ...DEFAULT_SETTINGS.sounds, ...(p.settings?.sounds ?? {}) };
     if (!(AUTOPLAY_SPEEDS as readonly number[]).includes(settings.autoplayMs)) settings.autoplayMs = DEFAULT_SETTINGS.autoplayMs;
-    return { ...initial(), ...p, settings };
+    const { xp: _xp, ...rest } = p as Persisted & { xp?: number };
+    return { ...initial(), ...rest, settings };
   } catch {
     return initial();
   }

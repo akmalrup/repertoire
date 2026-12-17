@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
 import { explainWrong } from '../src/explain/rules';
-import { trainerReducer, initialTrainer, computeSections, XP_FIRST_TRY, XP_RETRY, XP_LINE, type MistakePolicy, type TrainerState } from '../src/trainer/machine';
+import { trainerReducer, initialTrainer, computeSections, type MistakePolicy, type TrainerState } from '../src/trainer/machine';
 import { grade, newCard, DAY } from '../src/progress/srs';
 import { variationById } from '../src/data/openings';
 
@@ -55,7 +55,6 @@ describe('trainer state machine', () => {
     s = trainerReducer(s, { type: 'userMove', san: 'c6', from: 'c7', to: 'c6', fenAfter: '', now: 3 });
     expect(s.ply).toBe(2);
     expect(s.results[1]).toBe(false);
-    expect(s.xp).toBe(XP_RETRY);
     expect(s.wrong).toBeUndefined();
   });
 
@@ -68,12 +67,11 @@ describe('trainer state machine', () => {
     expect(s.revealed).toBe(true);
   });
 
-  it('completes a full line with streak and XP', () => {
+  it('completes a full line with an unbroken streak', () => {
     let s = start('learn');
     while (s.status !== 'complete') s = play(s);
     const userMoves = v.moves.filter((m) => m.color === 'black').length;
     expect(s.streak).toBe(userMoves);
-    expect(s.xp).toBe(userMoves * XP_FIRST_TRY + XP_LINE);
   });
 });
 

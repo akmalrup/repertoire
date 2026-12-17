@@ -11,7 +11,6 @@ interface Props {
   currentIdx: number;
   s: TrainerState;
   shimmer: boolean;
-  floats: { id: number; xp: number }[];
   popDot: number | null;
   openingPct: number;
   action: { label: string; onClick: () => void } | null;
@@ -55,8 +54,6 @@ export const ProgressFooter = forwardRef<HTMLDivElement, Props>(function Progres
         <div className={`streak ${s.streak >= 3 ? 'on' : ''}`} key={s.streak >= 3 ? s.streak : 'off'}>
           <Flame size={18} lit={s.streak >= 3} /> {s.streak}
         </div>
-        <div className="xp-total">{s.xp} XP</div>
-        {p.floats.map((f) => <span key={f.id} className="xp-float">+{f.xp} XP</span>)}
       </div>
       <div className="opening-mastery">
         <span>Opening mastery</span>
