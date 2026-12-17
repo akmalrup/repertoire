@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { AnnMove, Variation } from '../data/types';
 import { showsAnswer, type TrainerState } from '../trainer/machine';
 import { Icon } from '../ui/bits';
@@ -12,6 +12,9 @@ interface Props {
   s: TrainerState;
   onPreview: (p: Preview | null) => void;
   onJump: (p: Preview) => void;
+  /** Plies shown on the board while reviewing history; the card shows the move that led there. */
+  cursor: number | null;
+  onSelect: (ply: number) => void;
   onHint: () => void;
 }
 
@@ -51,19 +54,16 @@ function Sideline({ seq, depth, onPreview, onJump }: { seq: AnnMove[]; depth: nu
   );
 }
 
-export function AnnotationPane({ variation, s, onPreview, onJump, onHint }: Props) {
+export function AnnotationPane({ variation, s, onPreview, onJump, onHint, cursor, onSelect }: Props) {
   const end = useRef<HTMLDivElement>(null);
-  const [selected, setSelected] = useState<number | null>(null);
+  const selectedRef = useRef<HTMLDivElement>(null);
+  const selected = cursor !== null && cursor > s.startPly ? cursor - 1 : null;
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [s.ply, s.status, s.revealed, s.hint]);
-  useEffect(() => setSelected(null), [s.ply]);
-
-  const select = (m: AnnMove) => {
-    const open = selected !== m.ply;
-    setSelected(open ? m.ply : null);
-    if (open) onJump({ fen: m.fenAfter, lastMove: [m.from, m.to] });
-  };
+  useEffect(() => {
+    if (selected !== null) selectedRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [selected]);
 
   const played = s.moves.slice(s.startPly, s.ply);
   const next = s.status === 'awaitingUser' || s.status === 'showingMistake' ? s.moves[s.ply] : undefined;
@@ -78,10 +78,10 @@ export function AnnotationPane({ variation, s, onPreview, onJump, onHint }: Prop
         const mine = m.color === s.side;
         const res = s.results[m.ply];
         return (
-          <div key={m.ply} className={`mv-block ${current ? 'current' : 'past'} ${selected === m.ply ? 'selected' : ''}`}>
+          <div key={m.ply} ref={selected === m.ply ? selectedRef : undefined} className={`mv-block ${current ? 'current' : 'past'} ${selected === m.ply ? 'selected' : ''}`}>
             <div className="mv-line">
               <button className={`chip ${mine ? 'mine' : ''} ${selected === m.ply ? 'on' : ''}`} title="Show the idea behind this move"
-                onMouseEnter={() => onPreview({ fen: m.fenAfter, lastMove: [m.from, m.to] })} onMouseLeave={() => onPreview(null)} onClick={() => select(m)}>
+                onMouseEnter={() => onPreview({ fen: m.fenAfter, lastMove: [m.from, m.to] })} onMouseLeave={() => onPreview(null)} onClick={() => onSelect(m.ply)}>
                 <span className="num">{moveNumber(m, true)}</span>
                 <Fig san={m.san} />
                 {m.nags && <span className="nag good">{m.nags}</span>}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { OPENINGS, openingById } from '../data/openings';
 import type { Opening, Variation } from '../data/types';
 import { trainerReducer, initialTrainer, accuracy, showsAnswer, sectionOf, type Mode, type MoveResult } from './machine';
@@ -116,6 +117,8 @@ export function Trainer(props: TrainerProps) {
     return () => clearTimeout(t);
   }, [s.status, s.ply, s.event.seq, hold]);
 
+  useEffect(() => { setViewPly(null); setBrowse(null); }, [s.ply]);
+
   // ---- after a correction in restart mode, go back to the start of the section ----
   useEffect(() => {
     if (s.status !== 'restarting') return;
@@ -228,8 +231,10 @@ export function Trainer(props: TrainerProps) {
     : s.moves.length === 0 ? 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1' : s.ply > 0 ? s.moves[s.ply - 1].fenAfter : s.moves[0].fenBefore;
   const liveLast: [string, string] | undefined = s.status === 'showingMistake' && s.wrong ? [s.wrong.from, s.wrong.to]
     : s.ply > 0 ? [s.moves[s.ply - 1].from, s.moves[s.ply - 1].to] : undefined;
-  const histView = viewPly !== null ? (viewPly > 0 ? { fen: s.moves[viewPly - 1].fenAfter, lastMove: [s.moves[viewPly - 1].from, s.moves[viewPly - 1].to] as [string, string] } : { fen: s.moves[0].fenBefore }) : null;
+  const reviewingPast = viewPly !== null && viewPly < s.ply;
+  const histView = reviewingPast && viewPly !== null ? (viewPly > 0 ? { fen: s.moves[viewPly - 1].fenAfter, lastMove: [s.moves[viewPly - 1].from, s.moves[viewPly - 1].to] as [string, string] } : { fen: s.moves[0].fenBefore }) : null;
   const view = preview ?? browse ?? histView ?? hold;
+  const reviewingHistory = browse !== null || reviewingPast;
   const book = s.moves[s.ply];
   const canMove = !view && s.status === 'awaitingUser';
   const canPremove = !view && s.status === 'opponentToMove';
@@ -254,7 +259,9 @@ export function Trainer(props: TrainerProps) {
 
   // ---- navigation / keyboard ----
   const stepBack = () => { setBrowse(null); setViewPly((v) => Math.max(s.startPly, (v ?? s.ply) - 1)); };
-  const stepFwd = () => { setBrowse(null); setViewPly((v) => (v === null || v + 1 >= s.ply ? null : v + 1)); };
+  const stepFwd = () => { setBrowse(null); setViewPly((v) => (v === null || v + 1 > s.ply ? null : v + 1)); };
+  const selectMove = (ply: number) => { setBrowse(null); setPreview(null); setViewPly((v) => (v === ply + 1 ? null : ply + 1)); };
+  const backToLive = () => flushSync(() => { setBrowse(null); setViewPly(null); setPreview(null); });
   const restart = () => { setRunKey((k) => k + 1); };
   const hint = () => { setViewPly(null); setBrowse(null); dispatch({ type: 'hint' }); };
   const goVariation = (i: number) => {
@@ -273,8 +280,8 @@ export function Trainer(props: TrainerProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
-      if (e.key === 'ArrowLeft') stepBack();
-      else if (e.key === 'ArrowRight') stepFwd();
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepBack(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepFwd(); }
       else if (e.key === 'h' || e.key === 'H') hint();
       else if (e.key === 'r' || e.key === 'R') restart();
       else if (e.key === 'f' || e.key === 'F') setFlip((f) => !f);
@@ -317,15 +324,16 @@ export function Trainer(props: TrainerProps) {
             <button className="icon-btn" onClick={props.onSettings} title="Settings"><Icon name="gear" /></button>
           </div>
         </div>
-        <div className="board-stage" style={{ width: boardSize, height: boardSize }}>
+        <div className="board-stage" style={{ width: boardSize, height: boardSize }}
+          onMouseDownCapture={reviewingHistory ? backToLive : undefined} onTouchStartCapture={reviewingHistory ? backToLive : undefined}>
           {reviewEmpty ? (
             <Board fen={opening.variations[0].moves[Math.min(7, opening.variations[0].moves.length - 1)].fenAfter} orientation={orientation} size={boardSize} viewOnly />
           ) : (
             <Board fen={view?.fen ?? liveFen} orientation={orientation} size={boardSize} movable={canMove || canPremove ? opening.side : undefined}
               lastMove={view ? view.lastMove : liveLast} shapes={view ? [] : shapes} custom={view ? {} : custom} onMove={onMove} />
           )}
-          {(browse || viewPly !== null) && (
-            <button className="back-to-training" onClick={() => { setBrowse(null); setViewPly(null); }}>Back to training</button>
+          {reviewingHistory && (
+            <button className="back-to-training" onClick={backToLive}>Back to training</button>
           )}
           {banner && (
             <div className={`drill-banner ${banner.tone}`} key={banner.title + s.event.seq}>
@@ -389,7 +397,8 @@ export function Trainer(props: TrainerProps) {
               <button className="btn primary" onClick={() => switchMode('practice')}>Practice a line</button>
             </div>
           ) : (
-            <AnnotationPane variation={variation} s={s} onPreview={setPreview} onJump={(p) => { setBrowse(p); setPreview(null); }} onHint={hint} />
+            <AnnotationPane variation={variation} s={s} onPreview={setPreview} onJump={(p) => { setBrowse(p); setPreview(null); }} onHint={hint}
+              cursor={viewPly} onSelect={selectMove} />
           )}
           {s.wrong && (s.status === 'awaitingUser' || s.status === 'showingMistake') && !summary && (
             <MistakeCard wrong={s.wrong} book={s.moves[s.wrong.ply]} side={s.side} revealed={s.revealed}

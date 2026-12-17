@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Chessground } from 'chessground';
 import type { Api } from 'chessground/api';
 import type { Key, Dests, Color } from 'chessground/types';
@@ -55,7 +55,8 @@ export function Board(p: BoardProps) {
     return () => api.current?.destroy();
   }, []);
 
-  useEffect(() => {
+  // Layout effect so a position restored with flushSync is live before chessground sees the same pointer event.
+  useLayoutEffect(() => {
     const a = api.current;
     if (!a) return;
     const c = new Chess(p.fen);
