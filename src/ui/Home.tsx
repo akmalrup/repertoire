@@ -27,6 +27,8 @@ export function Home({ onOpen, onReview, onSettings }: Props) {
   const totalDue = useMemo(() => buildQueue(OPENINGS).length, [s.cards]);
   const last = s.last ? openingById(s.last.openingId) : undefined;
   const lastVar = last?.variations.find((v) => v.id === s.last?.variationId);
+  const lineCount = OPENINGS.reduce((n, o) => n + o.variations.length, 0);
+  const masteredCount = OPENINGS.reduce((n, o) => n + o.variations.filter((v) => variationScore(s, o, v).level === 'mastered').length, 0);
 
   return (
     <div className="home">
@@ -38,6 +40,16 @@ export function Home({ onOpen, onReview, onSettings }: Props) {
           <button className="btn ghost settings-btn" onClick={onSettings}><Icon name="gear" size={18} /> Settings</button>
         </div>
       </header>
+
+      <section className="hero">
+        <div className="kicker">Opening repertoire / {OPENINGS.length} openings / {lineCount} lines</div>
+        <h1 className="hero-title">Know your lines<br />before the clock starts.</h1>
+        <div className="hero-stats">
+          <div><span className="hs-label">Mastered</span><b>{masteredCount}<small>/{lineCount}</small></b></div>
+          <div><span className="hs-label">Due for review</span><b>{totalDue}</b></div>
+          <div><span className="hs-label">Day streak</span><b>{dayStreak(s)}</b></div>
+        </div>
+      </section>
 
       {last && lastVar && (
         <button className="continue" onClick={() => onOpen(last.id, lastVar.id)}>
@@ -61,7 +73,7 @@ export function Home({ onOpen, onReview, onSettings }: Props) {
       </div>
 
       <div className="grid">
-        {list.map((o) => {
+        {list.map((o, i) => {
           const pct = openingScore(s, o);
           const badge = s.badges[o.id] ? BADGE[s.badges[o.id]] : undefined;
           const due = dueCount(s, o);
@@ -72,8 +84,9 @@ export function Home({ onOpen, onReview, onSettings }: Props) {
                 {due > 0 && <span className="card-due">{due} due</span>}
               </div>
               <div className="card-body">
+                <div className="card-index">{String(i + 1).padStart(2, '0')} / {o.eco}</div>
                 <div className="card-title"><span>{o.name}</span>{badge && <span className="card-badge" title={`${badge.name} badge`}><BadgeArt milestone={s.badges[o.id]} size={26} /></span>}</div>
-                <div className="card-sub">{o.eco} · {o.variations.length} variations</div>
+                <div className="card-sub">{o.variations.length} variations</div>
                 <div className="card-dots">
                   {o.variations.map((v) => <LevelDot key={v.id} level={variationScore(s, o, v).level} />)}
                 </div>
@@ -83,7 +96,7 @@ export function Home({ onOpen, onReview, onSettings }: Props) {
             </button>
           );
         })}
-        {list.length === 0 && <p className="muted">No openings match “{q}”.</p>}
+        {list.length === 0 && <p className="muted">No openings match "{q}".</p>}
       </div>
     </div>
   );
