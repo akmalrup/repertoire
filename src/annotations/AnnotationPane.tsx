@@ -1,0 +1,95 @@
+import { useEffect, useRef } from 'react';
+import type { AnnMove, Variation } from '../data/types';
+import { showsAnswer, type TrainerState } from '../trainer/machine';
+import { Icon } from '../ui/bits';
+import { Fig, moveNumber } from '../ui/notation';
+
+export interface Preview { fen: string; lastMove?: [string, string] }
+
+interface Props {
+  variation: Variation;
+  s: TrainerState;
+  onPreview: (p: Preview | null) => void;
+  onJump: (p: Preview) => void;
+  onHint: () => void;
+}
+
+function Sideline({ seq, depth, onPreview, onJump }: { seq: AnnMove[]; depth: number; onPreview: Props['onPreview']; onJump: Props['onJump'] }) {
+  return (
+    <div className={`sideline d${Math.min(depth, 3)}`}>
+      {seq.map((m, i) => (
+        <span key={m.ply + m.san + i} className="sl-item">
+          <button
+            className="sl-move"
+            onMouseEnter={() => onPreview({ fen: m.fenAfter, lastMove: [m.from, m.to] })}
+            onMouseLeave={() => onPreview(null)}
+            onClick={() => onJump({ fen: m.fenAfter, lastMove: [m.from, m.to] })}
+          >
+            <span className="num">{moveNumber(m, i === 0)}</span>
+            <Fig san={m.san} />
+            {m.nags && <span className={`nag ${m.nags.includes('?') ? 'bad' : 'good'}`}>{m.nags}</span>}
+          </button>
+          {m.comment && <span className="sl-comment"> {m.comment} </span>}{' '}
+          {m.variations.map((v, j) => <Sideline key={j} seq={v} depth={depth + 1} onPreview={onPreview} onJump={onJump} />)}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function AnnotationPane({ variation, s, onPreview, onJump, onHint }: Props) {
+  const end = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [s.ply, s.status, s.revealed, s.hint]);
+
+  const played = s.moves.slice(s.startPly, s.ply);
+  const next = s.status === 'awaitingUser' || s.status === 'showingMistake' ? s.moves[s.ply] : undefined;
+  const showNext = next && showsAnswer(s);
+
+  return (
+    <div className="ann">
+      {s.mode !== 'review' && s.startPly === 0 && variation.intro && <p className="ann-intro">{variation.intro}</p>}
+      {s.mode === 'review' && <p className="ann-intro">Review: play the book move in this position.</p>}
+      {played.map((m, i) => {
+        const current = i === played.length - 1;
+        const mine = m.color === s.side;
+        const res = s.results[m.ply];
+        return (
+          <div key={m.ply} className={`mv-block ${current ? 'current' : 'past'}`}>
+            <div className="mv-line">
+              <button className={`chip ${mine ? 'mine' : ''}`} onMouseEnter={() => onPreview({ fen: m.fenAfter, lastMove: [m.from, m.to] })} onMouseLeave={() => onPreview(null)} onClick={() => onJump({ fen: m.fenAfter, lastMove: [m.from, m.to] })}>
+                <span className="num">{moveNumber(m, true)}</span>
+                <Fig san={m.san} />
+                {m.nags && <span className="nag good">{m.nags}</span>}
+              </button>
+              {mine && res !== undefined && <span className={`res ${res ? 'ok' : 'retry'}`}><Icon name={res ? 'check' : 'retry'} size={13} /></span>}
+            </div>
+            {m.comment && <p className="mv-comment">{m.comment}</p>}
+            {m.variations.map((v, j) => <Sideline key={j} seq={v} depth={1} onPreview={onPreview} onJump={onJump} />)}
+          </div>
+        );
+      })}
+      {next && (
+        <div className={`your-move ${showNext ? 'revealed' : ''}`}>
+          <div className="ym-label">{showNext ? 'Book move' : 'Your move'}</div>
+          {showNext ? (
+            <>
+              <div className="mv-line">
+                <span className="chip ghost"><span className="num">{moveNumber(next, true)}</span><Fig san={next.san} /></span>
+              </div>
+              {next.comment && <p className="mv-comment">{next.comment}</p>}
+            </>
+          ) : (
+            <p className="mv-comment muted">
+              What's the book move here?{' '}
+              <button className="link" onClick={onHint}>{s.hint === 0 ? 'Need a hint?' : s.hint === 1 ? 'Show the move' : ''}</button>
+            </p>
+          )}
+        </div>
+      )}
+      {s.status === 'complete' && <div className="line-done"><Icon name="check" size={16} /> Line complete</div>}
+      <div ref={end} style={{ height: 1 }} />
+    </div>
+  );
+}
