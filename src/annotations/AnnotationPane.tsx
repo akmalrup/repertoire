@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AnnMove, Variation } from '../data/types';
 import { showsAnswer, type TrainerState } from '../trainer/machine';
 import { Icon } from '../ui/bits';
+import { describeMove } from '../explain/ideas';
 import { Fig, moveNumber } from '../ui/notation';
 
 export interface Preview { fen: string; lastMove?: [string, string] }
@@ -12,6 +13,19 @@ interface Props {
   onPreview: (p: Preview | null) => void;
   onJump: (p: Preview) => void;
   onHint: () => void;
+}
+
+function IdeaCard({ move }: { move: AnnMove }) {
+  const idea = useMemo(() => describeMove(move), [move]);
+  return (
+    <div className="idea-card">
+      <span className="idea-label">Idea</span>
+      <div className="idea-tags">
+        {idea.tags.map((t) => <span key={t} className="idea-tag">{t}</span>)}
+      </div>
+      {!move.comment && idea.summary && <p className="idea-summary">{idea.summary}</p>}
+    </div>
+  );
 }
 
 function Sideline({ seq, depth, onPreview, onJump }: { seq: AnnMove[]; depth: number; onPreview: Props['onPreview']; onJump: Props['onJump'] }) {
@@ -39,9 +53,17 @@ function Sideline({ seq, depth, onPreview, onJump }: { seq: AnnMove[]; depth: nu
 
 export function AnnotationPane({ variation, s, onPreview, onJump, onHint }: Props) {
   const end = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<number | null>(null);
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [s.ply, s.status, s.revealed, s.hint]);
+  useEffect(() => setSelected(null), [s.ply]);
+
+  const select = (m: AnnMove) => {
+    const open = selected !== m.ply;
+    setSelected(open ? m.ply : null);
+    if (open) onJump({ fen: m.fenAfter, lastMove: [m.from, m.to] });
+  };
 
   const played = s.moves.slice(s.startPly, s.ply);
   const next = s.status === 'awaitingUser' || s.status === 'showingMistake' ? s.moves[s.ply] : undefined;
@@ -56,15 +78,17 @@ export function AnnotationPane({ variation, s, onPreview, onJump, onHint }: Prop
         const mine = m.color === s.side;
         const res = s.results[m.ply];
         return (
-          <div key={m.ply} className={`mv-block ${current ? 'current' : 'past'}`}>
+          <div key={m.ply} className={`mv-block ${current ? 'current' : 'past'} ${selected === m.ply ? 'selected' : ''}`}>
             <div className="mv-line">
-              <button className={`chip ${mine ? 'mine' : ''}`} onMouseEnter={() => onPreview({ fen: m.fenAfter, lastMove: [m.from, m.to] })} onMouseLeave={() => onPreview(null)} onClick={() => onJump({ fen: m.fenAfter, lastMove: [m.from, m.to] })}>
+              <button className={`chip ${mine ? 'mine' : ''} ${selected === m.ply ? 'on' : ''}`} title="Show the idea behind this move"
+                onMouseEnter={() => onPreview({ fen: m.fenAfter, lastMove: [m.from, m.to] })} onMouseLeave={() => onPreview(null)} onClick={() => select(m)}>
                 <span className="num">{moveNumber(m, true)}</span>
                 <Fig san={m.san} />
                 {m.nags && <span className="nag good">{m.nags}</span>}
               </button>
               {mine && res !== undefined && <span className={`res ${res ? 'ok' : 'retry'}`}><Icon name={res ? 'check' : 'retry'} size={13} /></span>}
             </div>
+            {selected === m.ply && <IdeaCard move={m} />}
             {m.comment && <p className="mv-comment">{m.comment}</p>}
             {m.variations.map((v, j) => <Sideline key={j} seq={v} depth={1} onPreview={onPreview} onJump={onJump} />)}
           </div>
@@ -81,10 +105,13 @@ export function AnnotationPane({ variation, s, onPreview, onJump, onHint }: Prop
               {next.comment && <p className="mv-comment">{next.comment}</p>}
             </>
           ) : (
-            <p className="mv-comment muted">
-              What's the book move here?{' '}
-              <button className="link" onClick={onHint}>{s.hint === 0 ? 'Need a hint?' : s.hint === 1 ? 'Show the move' : ''}</button>
-            </p>
+            <div className="ym-ask">
+              <p className="mv-comment muted">What's the book move here?</p>
+              <button className={`hint-btn ${s.hint === 1 ? 'step2' : ''}`} onClick={onHint} title="Hint (H)">
+                <Icon name="bulb" size={16} />
+                {s.hint === 0 ? 'Hint' : 'Show move'}
+              </button>
+            </div>
           )}
         </div>
       )}
